@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+   
+    <link rel="stylesheet" href="style.css">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        💰 FinTrack Pro
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#" id="dashboardLink">Dashboard</a>
+        </li>
+
+        <li>
+            <a href="#" id="settingsLink">Settings</a>
+        </li>
+
+    </ul>
+
+    <div class="nav-buttons">
+
+        <button id="addTransactionBtn">
+            + Add Transaction
+        </button>
+
+        <button id="logoutBtn">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<main>
+
+
+
+<section id="dashboardPage" class="page">
+
+<h1>Dashboard</h1>
+
+
+
+<div class="cards">
+
+<div class="card balance-card">
+
+<h3>Current Balance</h3>
+
+<h2 id="balanceAmount">
+₹0
+</h2>
+
+</div>
+
+<div class="card income-card">
+
+<h3>Total Income</h3>
+
+<h2 id="incomeAmount">
+₹0
+</h2>
+
+</div>
+
+<div class="card expense-card">
+
+<h3>Total Expense</h3>
+
+<h2 id="expenseAmount">
+₹0
+</h2>
+
+</div>
+
+<div class="card transaction-card">
+
+<h3>Total Transactions</h3>
+
+<h2 id="transactionCount">
+0
+</h2>
+
+</div>
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h2>Cash Flow</h2>
+
+<canvas id="cashFlowChart"></canvas>
+
+</div>
+
+
+
+<div class="filters">
+
+<button class="filter-btn active" data-filter="all">
+All
+</button>
+
+<button class="filter-btn" data-filter="income">
+Income
+</button>
+
+<button class="filter-btn" data-filter="expense">
+Expense
+</button>
+
+</div>
+
+
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Description</th>
+
+<th>Category</th>
+
+<th>Type</th>
+
+<th>Amount</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="transactionTableBody">
+
+
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="settingsPage" class="page hidden">
+
+<h1>Settings</h1>
+
+<div class="settings-card">
+
+<div class="setting-group">
+
+<label>
+Display Name
+</label>
+
+<input
+type="text"
+id="displayName"
+placeholder="Enter your name">
+
+</div>
+
+<div class="setting-group">
+
+<label>
+Preferred Currency
+</label>
+
+<select id="currencySelect">
+
+<option value="₹">INR (₹)</option>
+
+<option value="$">USD ($)</option>
+
+<option value="€">EUR (€)</option>
+
+<option value="£">GBP (£)</option>
+
+<option value="¥">JPY (¥)</option>
+
+</select>
+
+</div>
+
+<div class="setting-group switch">
+
+<label>
+Dark Mode
+</label>
+
+<label class="toggle">
+
+<input
+type="checkbox"
+id="darkModeToggle">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="setting-group">
+
+<button id="saveSettingsBtn">
+
+Save Settings
+
+</button>
+
+</div>
+
+<div class="setting-group">
+
+<button id="resetDataBtn" class="danger">
+
+Reset All Data
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<div class="modal" id="transactionModal">
+
+<div class="modal-content">
+
+<span id="closeModal" class="close">
+
+&times;
+
+</span>
+
+<h2>
+
+Add Transaction
+
+</h2>
+
+<form id="transactionForm">
+
+<div class="form-group">
+
+<label>Type</label>
+
+<select id="type">
+
+<option value="income">Income</option>
+
+<option value="expense">Expense</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Description</label>
+
+<input
+type="text"
+id="description"
+placeholder="Description">
+
+</div>
+
+<div class="form-group">
+
+<label>Amount</label>
+
+<input
+type="number"
+id="amount"
+placeholder="Amount">
+
+</div>
+
+<div class="form-group">
+
+<label>Date</label>
+
+<input
+type="date"
+id="date">
+
+</div>
+
+<div class="form-group">
+
+<label>Category</label>
+
+<select id="category">
+
+<option value="">Select Category</option>
+
+<option>Food & Dining</option>
+
+<option>Shopping</option>
+
+<option>Recharge & Bills</option>
+
+<option>Petrol & Auto</option>
+
+<option>Utilities</option>
+
+<option>Salary</option>
+
+<option>Entertainment</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<button
+type="submit"
+class="save-btn">
+
+Save Transaction
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<footer>
+
+<p>
+
+© 2026 FinTrack Pro | created by arun kumar
+
+</p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
